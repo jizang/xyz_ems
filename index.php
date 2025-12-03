@@ -46,9 +46,14 @@ $employees = $stmt->fetchAll();
             <div class="card">
                 <div class="card-top">
                     <div class="avatar">
-                        <?php if ($emp['avatar_path']): ?>
+                        <?php 
+                            // 1. 檢查資料庫是否有路徑
+                            // 2. 檢查伺服器上該路徑的檔案是否真的存在
+                            if (!empty($emp['avatar_path']) && file_exists($emp['avatar_path'])): 
+                        ?>
                             <img src="<?= h($emp['avatar_path']) ?>" alt="Avatar">
                         <?php else: ?>
+                            <!-- 如果沒有圖片，或是圖片找不到，就顯示名字的第一個字 -->
                             <?= mb_substr($emp['name'], 0, 1, 'UTF-8') ?>
                         <?php endif; ?>
                     </div>
